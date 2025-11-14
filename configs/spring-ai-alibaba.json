@@ -1,0 +1,21 @@
+{
+  "name": "spring-ai-alibaba",
+  "description": "Spring AI Alibaba \u5b98\u65b9\u6587\u6863 - \u63d0\u4f9b\u57fa\u4e8e Spring AI Alibaba \u6846\u67b6\u7684\u4ee3\u7801\u793a\u4f8b\u3001API \u53c2\u8003\u548c\u6700\u4f73\u5b9e\u8df5",
+  "base_url": "https://java2ai.com/docs/1.0.0-M6.1/overview/",
+  "selectors": {
+    "main_content": "main article",
+    "title": "h1",
+    "code_blocks": "pre code",
+    "navigation": "nav.sidebar a, .sidebar a",
+    "headings": "h1, h2, h3, h4, h5, h6"
+  },
+  "url_patterns": {
+    "include": [
+      "/docs/1.0.0-M6.1/*"
+    ],
+    "exclude": []
+  },
+  "categories": {},
+  "rate_limit": 0.5,
+  "max_pages": 500
+}

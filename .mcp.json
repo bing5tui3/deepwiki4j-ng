@@ -1,0 +1,47 @@
+{
+  "mcpServers": {
+    "context7": {
+      "type": "stdio",
+      "command": "npx",
+      "args": [
+        "-y",
+        "@upstash/context7-mcp",
+        "--api-key",
+        "ctx7sk-76fed584-9c70-4dc2-a665-3be25f835a65"
+      ],
+      "env": {}
+    },
+    "time": {
+      "command": "python",
+      "args": [
+        "-m",
+        "mcp_server_time"
+      ]
+    },
+    "mysql-test": {
+      "command": "mysql_mcp_server",
+      "args": [],
+      "env": {
+        "MYSQL_DATABASE": "deepwiki4j_test",
+        "MYSQL_HOST": "sh-cdb-q2ovc8q2.sql.tencentcdb.com",
+        "MYSQL_PASSWORD": "Tso009001.",
+        "MYSQL_PORT": "20927",
+        "MYSQL_USER": "root"
+      }
+    },
+    "skill-seeker": {
+      "command": "python3",
+      "args": [
+        "/Users/ruiwang/Developments/Skill_Seekers/skill_seeker_mcp/server.py"
+      ]
+    },
+    "playwright": {
+      "type": "stdio",
+      "command": "npx",
+      "args": [
+        "@playwright/mcp@latest"
+      ],
+      "env": {}
+    }
+  }
+}

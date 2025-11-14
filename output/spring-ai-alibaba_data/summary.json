@@ -1,0 +1,13 @@
+{
+  "name": "spring-ai-alibaba",
+  "total_pages": 1,
+  "base_url": "https://java2ai.com/docs/1.0.0-M6.1/overview/",
+  "llms_txt_detected": false,
+  "llms_txt_variant": null,
+  "pages": [
+    {
+      "title": "Spring AI Alibaba 概述",
+      "url": "https://java2ai.com/docs/1.0.0-M6.1/overview/"
+    }
+  ]
+}

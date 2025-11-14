@@ -1,0 +1,181 @@
+plugins {
+    id 'java'
+    id 'org.springframework.boot' version '3.4.2'
+    id 'io.spring.dependency-management' version '1.1.7'
+}
+
+apply plugin: 'io.spring.dependency-management'
+
+group = 'com.webank.ai'
+version = '0.0.1-SNAPSHOT'
+
+java {
+    sourceCompatibility = '21'
+    targetCompatibility = '21'
+}
+
+configurations {
+    compileOnly {
+        extendsFrom annotationProcessor
+    }
+}
+
+repositories {
+    mavenCentral()
+    maven { url 'https://repo.spring.io/milestone' }
+    maven { url 'https://repo.spring.io/snapshot' }
+    maven { url 'https://repo.gradle.org/gradle/libs-releases' }
+}
+
+dependencyManagement {
+    imports {
+        mavenBom 'org.springframework.boot:spring-boot-dependencies:3.4.2'
+        mavenBom 'com.alibaba.cloud.ai:spring-ai-alibaba-bom:1.0.0-M6.1'
+    }
+}
+
+dependencies {
+    // Spring Boot Starters
+    implementation 'org.springframework.boot:spring-boot-starter:3.4.2'
+    implementation 'org.springframework.boot:spring-boot-starter-web:3.4.2'
+    implementation 'org.springframework.boot:spring-boot-starter-validation:3.4.2'
+    implementation 'org.springframework.boot:spring-boot-starter-actuator:3.4.2'
+    
+    // Database
+    // implementation 'org.springframework.boot:spring-boot-starter-data-jpa:3.4.2'
+    // runtimeOnly 'com.h2database:h2:2.2.224'
+
+    // Druid 数据库连接池 / Database connection pool
+    implementation 'com.alibaba:druid:1.2.20'
+    implementation 'com.alibaba:druid-spring-boot-starter:1.2.20'
+
+    runtimeOnly 'mysql:mysql-connector-java:8.0.33'
+    
+    // MyBatis-Plus for Spring Boot 3 (DO NOT add mybatis-spring-boot-starter simultaneously)
+    implementation 'com.baomidou:mybatis-plus-spring-boot3-starter:3.5.12'
+    // Required since 3.5.9+: pagination plugin separated to jsqlparser module
+    implementation 'com.baomidou:mybatis-plus-jsqlparser:3.5.12'
+    
+    // Flyway for database migration
+    implementation 'org.flywaydb:flyway-core:10.10.0'
+    implementation 'org.flywaydb:flyway-mysql:10.10.0'
+    
+    // Spring AI Alibaba for LLM integration
+    implementation 'com.alibaba.cloud.ai:spring-ai-alibaba-starter:1.0.0-M6.1'
+    
+    // Spring AI OpenAI for ChatModel
+    implementation 'org.springframework.ai:spring-ai-openai-spring-boot-starter:1.0.0-M6'
+    
+    // Git Operations
+    implementation 'org.eclipse.jgit:org.eclipse.jgit:6.8.0.202311291450-r'
+
+    // Maven/Gradle Module Detection (for README segmentation)
+    implementation 'org.apache.maven:maven-model:3.9.11'
+    implementation 'org.gradle:gradle-tooling-api:9.1.0'
+    runtimeOnly 'org.slf4j:slf4j-simple:2.0.17'
+
+    // Utilities
+    implementation 'org.apache.commons:commons-lang3:3.18.0'
+    implementation 'com.fasterxml.jackson.core:jackson-databind:2.17.2'
+    implementation 'com.fasterxml.jackson.core:jackson-annotations:2.17.2'
+    implementation 'com.fasterxml.jackson.datatype:jackson-datatype-jsr310:2.17.2'
+
+    // Orika for bean mapping
+    implementation 'ma.glasnost.orika:orika-core:1.5.4'
+    
+    // Lombok
+    compileOnly 'org.projectlombok:lombok:1.18.38'
+    annotationProcessor 'org.projectlombok:lombok:1.18.38'
+    testCompileOnly 'org.projectlombok:lombok:1.18.38'
+    testAnnotationProcessor 'org.projectlombok:lombok:1.18.38'
+    
+    // Template Engine
+    implementation 'org.antlr:ST4:4.3.4'
+    
+    // Logging
+    implementation 'org.slf4j:slf4j-api:2.0.16'
+    implementation 'ch.qos.logback:logback-classic:1.5.8'
+    
+    // Development Tools
+    developmentOnly 'org.springframework.boot:spring-boot-devtools:3.4.2'
+    
+    // Test Dependencies
+    testImplementation 'org.springframework.boot:spring-boot-starter-test:3.4.2'
+    testImplementation 'org.mockito:mockito-core:5.8.0'
+    testImplementation 'org.mockito:mockito-junit-jupiter:5.8.0'
+    testRuntimeOnly 'com.h2database:h2:2.2.224'
+    // 确保测试运行时存在MySQL JDBC驱动，供Testcontainers JDBC桥接到底层驱动
+    testRuntimeOnly 'mysql:mysql-connector-java:8.0.33'
+
+    // Testcontainers for MySQL integration tests (use real MySQL in container)
+    testImplementation 'org.testcontainers:testcontainers:1.20.3'
+    testImplementation 'org.testcontainers:mysql:1.20.3'
+    testImplementation 'org.testcontainers:jdbc:1.20.3'
+
+    // Mermaid for diagram syntax validation and rendering
+    // Primary: mermaid-cli (via process execution)
+    // Alternative: For pure Java solution, consider mermaid libraries if available
+}
+
+test {
+    useJUnitPlatform()
+    testLogging {
+        events "passed", "skipped", "failed", "standardOut", "standardError"
+        exceptionFormat "full"
+        showStandardStreams = true
+    }
+
+    // JDK 21 compatibility for Orika
+    jvmArgs = [
+        '--add-opens=java.base/java.lang=ALL-UNNAMED',
+        '--add-opens=java.base/java.util=ALL-UNNAMED',
+        '--add-opens=java.base/java.lang.reflect=ALL-UNNAMED',
+        '--add-opens=java.base/java.text=ALL-UNNAMED',
+        '--add-opens=java.desktop/java.awt.font=ALL-UNNAMED'
+    ]
+}
+
+// Ensure Lombok annotation processing is applied during compilation
+import org.gradle.api.tasks.compile.JavaCompile
+
+tasks.withType(JavaCompile).configureEach { task ->
+    options.encoding = 'UTF-8'
+    options.annotationProcessorPath = configurations.annotationProcessor
+}
+
+
+// Gradle Wrapper
+wrapper {
+    gradleVersion = '8.5'
+    distributionType = Wrapper.DistributionType.BIN
+}
+
+sourceSets {
+    test {
+        java {
+            if (project.hasProperty('testSingleFile')) {
+                println "Compiling only test file: ${project.property('testSingleFile')}"
+                include project.property('testSingleFile')
+            }
+        }
+    }
+}
+
+// Task to ensure mermaid-cli is available
+task ensureMermaidCli(type: Exec) {
+    description = 'Ensure mermaid-cli is installed and available'
+    commandLine 'npx', '--version'
+    doFirst {
+        println 'Checking if npm/node is available for mermaid-cli...'
+    }
+    ignoreExitValue = true
+
+    doLast {
+        if (execResult.exitValue != 0) {
+            println 'WARNING: npm/node not found. Mermaid-cli will not be available.'
+            println 'Please install Node.js and npm to use mermaid-cli validation.'
+        } else {
+            println 'npm/node is available. Mermaid-cli can be used.'
+        }
+    }
+}
